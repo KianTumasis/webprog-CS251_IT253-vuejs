@@ -1,24 +1,18 @@
-#app2 > div {
-      border: solid black 1px;
-      width: 80%;
-      padding: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-around;
-    }
 
-    figure {
-      width: 80px;
-      padding: 10px;
-      margin: 10px;
-      background-color: lightskyblue;
-      border-radius: 5px;
-    }
+.food-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
 
-    figcaption {
-      text-align: center;
-    }
-    
-    img {
-      width: 100%;
-    }
+.food-gallery img {
+  width: 100%;
+  max-width: 130px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.food-gallery p {
+  font-weight: bold;
+}
