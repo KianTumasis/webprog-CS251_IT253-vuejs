@@ -2,100 +2,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personal Profile Web Page</title>
-
-  <link rel="stylesheet" href="css/style.css?version=0.1">
-  <link rel="stylesheet" href="css/food.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Vue Page</title>
+    <link rel="stylesheet" href="css/style.css?version=0.1">
+    <link rel="stylesheet" href="css/food.css">
 </head>
-
 <body>
 
-<div id="app" class="container">
+<h1>Vue Example</h1>
 
-  <header>
-    <h1>My Personal Profile</h1>
-    <p>Welcome to my personal website!</p>
-  </header>
+<p>The message is taken from 'data' inside the Vue instance by writing {{ message }} inside the div with id="app".</p>
 
-  <section id="about">
-    <h2>About Me</h2>
-    <p>Hello! My name is Kian Michael L. Tumasis. I am a BSIT student at Asia Pacific College.</p>
-  </section>
+<div id="app">
+    {{ message }}
+</div>
 
-  <section id="education">
-    <h2>Education</h2>
-    <p>I am currently studying Information Technology at Asia Pacific College.</p>
-  </section>
+<h1>Example 'v-for' to create images and text</h1>
 
-  <section id="background">
-    <h2>Background and Favorites</h2>
-    <p>I enjoy playing online games, watching anime, following Formula 1, and playing sports.</p>
-  </section>
+<p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
 
-  <section id="hobbies">
-    <h2>Hobbies and Interests</h2>
-    <p>Some of my interests include basketball, chess, online games, and watching Formula 1.</p>
-  </section>
-
-  <section id="goals">
-    <h2>Goals in Life</h2>
-    <p>My goal is to achieve good grades, improve my skills, and become successful in my chosen career.</p>
-  </section>
-
-  <section id="expectations">
-    <h2>Expectations and Dreams</h2>
-    <p>I hope to gain more knowledge, improve my confidence, and become a better version of myself.</p>
-  </section>
-
-  <section id="interactive">
-    <h2>Interactive Info</h2>
-    <p id="demo">Click the button below to see a message.</p>
-    <button onclick="myFunction()">Click Me</button>
-  </section>
-
-  <section id="foods">
-    <h2>My Favorite Foods</h2>
-
-    <div class="food-gallery">
-      <div class="food-item" v-for="food in manyFoods" :key="food.name">
-        <img :src="food.url" :alt="food.name">
-        <p>{{ food.name }}</p>
-      </div>
+<div id="app2">
+    <div>
+        <figure v-for="x in manyFoods" :key="x.name">
+            <img :src="x.url" :alt="x.name">
+            <figcaption>{{ x.name }}</figcaption>
+        </figure>
     </div>
-  </section>
+</div>
 
-  <section id="gallery">
-    <h2>Picture Gallery</h2>
+<div class="container">
 
-    <div class="picture-gallery">
-      <div class="gallery-item" v-for="picture in gallery" :key="picture.title" @click="openImage(picture)">
-        <img :src="picture.image" :alt="picture.title">
-        <h3>{{ picture.title }}</h3>
-        <p>{{ picture.category }}</p>
-      </div>
+    <h1>Personal Profile Web page</h1>
+
+    <div class="topic">
+        <h2>About Me</h2>
+    </div>
+    <div class="description">
+        <p>Hi! My name is Kian Michael L. Tumasis, but you can call me Kian. I'm currently taking up Bachelor of Science in Information Technology at Asia Pacific College. I enjoy learning about technology, discovering new things, and spending my free time playing online games and watching Formula 1.</p>
     </div>
 
-    <div class="image-modal" v-if="selectedImage" @click.self="closeImage">
-      <div class="modal-content">
-        <button class="close-button" @click="closeImage">×</button>
-        <img :src="selectedImage.image" :alt="selectedImage.title">
-        <h3>{{ selectedImage.title }}</h3>
-        <p>{{ selectedImage.description }}</p>
-      </div>
+    <div class="topic">
+        <h2>Education</h2>
     </div>
-  </section>
+    <div class="description">
+        <ul>
+            <li>Pasay City South High School</li>
+            <li>Bachelor of Science in Information Technology (BSIT) — Asia Pacific College</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h2>Background & Favorites</h2>
+    </div>
+    <div class="description">
+        <ul>
+            <li>Full Name: Kian Michael L. Tumasis</li>
+            <li>Nickname: Kian</li>
+            <li>Favorite Sport: Basketball</li>
+            <li>Favorite Motorsport: Formula 1</li>
+            <li>Favorite Hobby: Online Gaming</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h2>Hobbies & Interests</h2>
+    </div>
+    <div class="description">
+        <ul>
+            <li>Online Games</li>
+            <li>Formula 1</li>
+            <li>Sports</li>
+            <li>Anime</li>
+            <li>Eating Sweets</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h2>Goals in Life</h2>
+    </div>
+    <div class="description">
+        <ul>
+            <li>Graduate from college</li>
+            <li>Have a stable and high-paying job</li>
+            <li>Learn more about technology</li>
+            <li>Travel to different places</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h2>Expectations & Dreams</h2>
+    </div>
+    <div class="description">
+        <ul>
+            <li>Learn how to create websites and understand how technology helps people in their daily lives.</li>
+            <li>Have enough money to buy things I want and travel anywhere.</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h2>Interactive Info</h2>
+    </div>
+    <div class="description">
+        <p id="demo">Welcome to Kian's Personal Website!</p>
+        <button onclick="myFunction()">Click Me</button>
+    </div>
+
+    <div class="topic">
+        <h2>Picture Gallery</h2>
+    </div>
+    <div class="gallery">
+        <img src="images/Minecraft.jpg" alt="Minecraft">
+        <img src="images/Pokemon.jpg" alt="Pokemon">
+        <img src="images/Formula1.jpg" alt="Formula 1">
+        <img src="images/Basketball.jpg" alt="Basketball">
+        <img src="images/Anime.jpg" alt="Anime">
+    </div>
 
 </div>
 
-<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-<script src="js/vue.js?v=3"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="js/vue.js"></script>
+<script src="js/food.js"></script>
 
 <script>
 function myFunction() {
-  document.getElementById("demo").innerHTML =
-    "Thanks for visiting Kian's Personal Website!";
+    document.getElementById("demo").innerHTML =
+        "Thanks for visiting Kian's Personal Website!";
 }
 </script>
 
