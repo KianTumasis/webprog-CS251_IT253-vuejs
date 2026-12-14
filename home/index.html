@@ -15,7 +15,17 @@
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-<script src="js/vue.js"></script>
+<script>
+  const { createApp } = Vue;
+
+  createApp({
+    data() {
+      return {
+        message: 'Hello World!'
+      };
+    }
+  }).mount('#app');
+</script>
 
 </body>
 </html>
