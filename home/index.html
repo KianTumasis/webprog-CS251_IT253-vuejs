@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personal Profile Web page</title>
+  <title>Personal Profile Web Page</title>
 
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?version=0.1">
   <link rel="stylesheet" href="css/food.css">
 </head>
 
@@ -14,142 +14,78 @@
 
 <div id="app" class="container">
 
-  <h1>Personal Profile Web page</h1>
+  <header>
+    <h1>My Personal Profile</h1>
+    <p>Welcome to my personal website!</p>
+  </header>
 
-  <div class="topic">
+  <section id="about">
     <h2>About Me</h2>
-  </div>
+    <p>Hello! My name is Kian Michael L. Tumasis. I am a BSIT student at Asia Pacific College.</p>
+  </section>
 
-  <div class="description">
-    <p>
-      Hi! My name is Kian Michael L. Tumasis, but you can call me Kian.
-      I'm currently taking up Bachelor of Science in Information Technology
-      at Asia Pacific College. I enjoy learning about technology, discovering
-      new things, and spending my free time playing online games and watching
-      Formula 1.
-    </p>
-  </div>
-
-  <div class="topic">
+  <section id="education">
     <h2>Education</h2>
-  </div>
+    <p>I am currently studying Information Technology at Asia Pacific College.</p>
+  </section>
 
-  <div class="description">
-    <ul>
-      <li>Pasay City South High School</li>
-      <li>Bachelor of Science in Information Technology (BSIT) — Asia Pacific College</li>
-    </ul>
-  </div>
+  <section id="background">
+    <h2>Background and Favorites</h2>
+    <p>I enjoy playing online games, watching anime, following Formula 1, and playing sports.</p>
+  </section>
 
-  <div class="topic">
-    <h2>Background &amp; Favorites</h2>
-  </div>
+  <section id="hobbies">
+    <h2>Hobbies and Interests</h2>
+    <p>Some of my interests include basketball, chess, online games, and watching Formula 1.</p>
+  </section>
 
-  <div class="description">
-    <ul>
-      <li>Full Name: Kian Michael L. Tumasis</li>
-      <li>Nickname: Kian</li>
-      <li>Favorite Sport: Basketball</li>
-      <li>Favorite Motorsport: Formula 1</li>
-      <li>Favorite Hobby: Online Gaming</li>
-    </ul>
-  </div>
-
-  <div class="topic">
-    <h2>Hobbies &amp; Interests</h2>
-  </div>
-
-  <div class="description">
-    <ul>
-      <li>Online Games</li>
-      <li>Formula 1</li>
-      <li>Sports</li>
-      <li>Anime</li>
-      <li>Eating Sweets</li>
-    </ul>
-  </div>
-
-  <div class="topic">
+  <section id="goals">
     <h2>Goals in Life</h2>
-  </div>
+    <p>My goal is to achieve good grades, improve my skills, and become successful in my chosen career.</p>
+  </section>
 
-  <div class="description">
-    <ul>
-      <li>Graduate from college</li>
-      <li>Have a stable and high-paying job</li>
-      <li>Learn more about technology</li>
-      <li>Travel to different places</li>
-    </ul>
-  </div>
+  <section id="expectations">
+    <h2>Expectations and Dreams</h2>
+    <p>I hope to gain more knowledge, improve my confidence, and become a better version of myself.</p>
+  </section>
 
-  <div class="topic">
-    <h2>Expectations &amp; Dreams</h2>
-  </div>
-
-  <div class="description">
-    <ul>
-      <li>Learn how to create websites and understand how technology helps people in their daily lives</li>
-      <li>Have enough money to buy things I want and travel anywhere</li>
-    </ul>
-  </div>
-
-  <div class="topic">
+  <section id="interactive">
     <h2>Interactive Info</h2>
-  </div>
+    <p id="demo">Click the button below to see a message.</p>
+    <button onclick="myFunction()">Click Me</button>
+  </section>
 
-  <div class="description">
-    <p id="demo">Welcome to Kian's Personal Website!</p>
-    <button type="button" onclick="myFunction()">Click Me</button>
-  </div>
-
-  <div class="topic">
-    <h2>Picture Gallery</h2>
-  </div>
-
-  <div class="description">
-    <div class="gallery">
-      <div
-        class="gallery-item"
-        v-for="(picture, index) in gallery"
-        :key="index"
-        @click="openImage(picture)"
-      >
-        <img :src="picture.image" :alt="picture.title">
-        <p>{{ picture.title }}</p>
-      </div>
-    </div>
-  </div>
-
-  <div v-if="selectedImage" class="image-modal" @click.self="closeImage">
-    <div class="image-details">
-
-      <button class="close-button" type="button" @click="closeImage">X</button>
-
-      <img :src="selectedImage.image" :alt="selectedImage.title">
-
-      <div class="image-info">
-        <h3>{{ selectedImage.title }}</h3>
-        <p>{{ selectedImage.category }}</p>
-        <p>{{ selectedImage.description }}</p>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="topic">
+  <section id="foods">
     <h2>My Favorite Foods</h2>
-  </div>
 
-  <div class="description">
     <div class="food-gallery">
-
       <div class="food-item" v-for="food in manyFoods" :key="food.name">
         <img :src="food.url" :alt="food.name">
         <p>{{ food.name }}</p>
       </div>
-
     </div>
-  </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Picture Gallery</h2>
+
+    <div class="picture-gallery">
+      <div class="gallery-item" v-for="picture in gallery" :key="picture.title" @click="openImage(picture)">
+        <img :src="picture.image" :alt="picture.title">
+        <h3>{{ picture.title }}</h3>
+        <p>{{ picture.category }}</p>
+      </div>
+    </div>
+
+    <div class="image-modal" v-if="selectedImage" @click.self="closeImage">
+      <div class="modal-content">
+        <button class="close-button" @click="closeImage">×</button>
+        <img :src="selectedImage.image" :alt="selectedImage.title">
+        <h3>{{ selectedImage.title }}</h3>
+        <p>{{ selectedImage.description }}</p>
+      </div>
+    </div>
+  </section>
 
 </div>
 
