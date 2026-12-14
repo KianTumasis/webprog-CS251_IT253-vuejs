@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,9 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Personal Profile Web page</title>
 
-  <link rel="stylesheet" href="css/style.css?version=0.1">
+  <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/food.css">
 </head>
+
 <body>
 
 <div id="app" class="container">
@@ -17,6 +19,7 @@
   <div class="topic">
     <h2>About Me</h2>
   </div>
+
   <div class="description">
     <p>
       Hi! My name is Kian Michael L. Tumasis, but you can call me Kian.
@@ -30,6 +33,7 @@
   <div class="topic">
     <h2>Education</h2>
   </div>
+
   <div class="description">
     <ul>
       <li>Pasay City South High School</li>
@@ -40,6 +44,7 @@
   <div class="topic">
     <h2>Background &amp; Favorites</h2>
   </div>
+
   <div class="description">
     <ul>
       <li>Full Name: Kian Michael L. Tumasis</li>
@@ -53,6 +58,7 @@
   <div class="topic">
     <h2>Hobbies &amp; Interests</h2>
   </div>
+
   <div class="description">
     <ul>
       <li>Online Games</li>
@@ -66,6 +72,7 @@
   <div class="topic">
     <h2>Goals in Life</h2>
   </div>
+
   <div class="description">
     <ul>
       <li>Graduate from college</li>
@@ -78,6 +85,7 @@
   <div class="topic">
     <h2>Expectations &amp; Dreams</h2>
   </div>
+
   <div class="description">
     <ul>
       <li>Learn how to create websites and understand how technology helps people in their daily lives</li>
@@ -88,6 +96,7 @@
   <div class="topic">
     <h2>Interactive Info</h2>
   </div>
+
   <div class="description">
     <p id="demo">Welcome to Kian's Personal Website!</p>
     <button type="button" onclick="myFunction()">Click Me</button>
@@ -96,21 +105,26 @@
   <div class="topic">
     <h2>Picture Gallery</h2>
   </div>
+
   <div class="description">
     <div class="gallery">
-      <img
+      <div
+        class="gallery-item"
         v-for="(picture, index) in gallery"
         :key="index"
-        :src="picture.image"
-        :alt="picture.title"
         @click="openImage(picture)"
       >
+        <img :src="picture.image" :alt="picture.title">
+        <p>{{ picture.title }}</p>
+      </div>
     </div>
   </div>
 
   <div v-if="selectedImage" class="image-modal" @click.self="closeImage">
     <div class="image-details">
+
       <button class="close-button" type="button" @click="closeImage">X</button>
+
       <img :src="selectedImage.image" :alt="selectedImage.title">
 
       <div class="image-info">
@@ -118,6 +132,7 @@
         <p>{{ selectedImage.category }}</p>
         <p>{{ selectedImage.description }}</p>
       </div>
+
     </div>
   </div>
 
@@ -127,18 +142,19 @@
 
   <div class="description">
     <div class="food-gallery">
-      <div v-for="food in manyFoods" :key="food.name">
+
+      <div class="food-item" v-for="food in manyFoods" :key="food.name">
         <img :src="food.url" :alt="food.name">
         <p>{{ food.name }}</p>
       </div>
+
     </div>
   </div>
 
 </div>
 
-
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-<script src="js/vue.js?v=2"></script>
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="js/vue.js?v=3"></script>
 
 <script>
 function myFunction() {
@@ -147,11 +163,5 @@ function myFunction() {
 }
 </script>
 
-</body>
-</html>
-
-
-</body>
-</html>
 </body>
 </html>
