@@ -1,4 +1,3 @@
-
 const app = Vue.createApp({
   data() {
     return {
@@ -12,33 +11,7 @@ const app = Vue.createApp({
         {name: 'Rice', url: 'https://www.w3schools.com/vue/img_rice.svg'}
       ],
 
-      gallery: [
-        {
-          image: 'images/picture1.jpg',
-          title: 'My First Picture',
-          category: 'Personal',
-          description: 'One of my favorite pictures.'
-        },
-        {
-          image: 'images/picture2.jpg',
-          title: 'My Second Picture',
-          category: 'Hobbies',
-          description: 'One of my hobbies and interests.'
-        },
-        {
-          image: 'images/picture3.jpg',
-          title: 'My Third Picture',
-          category: 'Memories',
-          description: 'A memorable moment worth sharing.'
-        },
-        {
-          image: 'images/picture4.jpg',
-          title: 'My Fourth Picture',
-          category: 'Favorites',
-          description: 'One of my favorite things.'
-        }
-      ],
-
+      gallery: [],
       selectedImage: null
     };
   },
