@@ -1,296 +1,129 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Kian's Personal Website</title>
-
-   <link rel="stylesheet" href="Css/mystyle.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Profile Web page</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-<div id="app">
 
-   
-    <header class="header">
-        <div class="logo">KT</div>
-
-        <nav class="navigation">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#hobbies">Hobbies</a>
-            <a href="#goals">Goals</a>
-            <a href="#gallery">Gallery</a>
-        </nav>
-    </header>
-
-    <main>
-
-      
-        <section id="home" class="hero">
-            <p class="subtitle">WELCOME TO MY WEBSITE</p>
-
-            <h1>Kian Michael <span>L. Tumasis</span></h1>
-
-            <p>BSIT Student | Asia Pacific College</p>
-        </section>
-
-
-       
-        <section id="about" class="card about">
-
-            <h2>About Me</h2>
-
-            <p>
-                Hi! My name is Kian Michael L. Tumasis,
-                but you can call me Kian. I'm currently taking
-                up Bachelor of Science in Information Technology
-                at Asia Pacific College.
-            </p>
-
-            <p>
-                I enjoy learning about technology, discovering
-                new things, and spending my free time playing
-                online games and watching Formula 1.
-            </p>
-
-        </section>
-
-
-        
-        <section id="education" class="card">
-
-            <h2>Education & Background</h2>
-
-            <div class="education-list">
-
-                <div>
-                    <span>Full Name</span>
-                    <p>Kian Michael L. Tumasis</p>
-                </div>
-
-                <div>
-                    <span>Nickname</span>
-                    <p>Kian</p>
-                </div>
-
-                <div>
-                    <span>Degree</span>
-                    <p>BS in Information Technology (BSIT)</p>
-                </div>
-
-                <div>
-                    <span>College</span>
-                    <p>Asia Pacific College</p>
-                </div>
-
-                <div>
-                    <span>High School</span>
-                    <p>Pasay City South High School</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-   
-        <section id="hobbies" class="card">
-
-            <h2>Hobbies & Interests</h2>
-
-            <div class="hobby-list">
-                <span>Online Games</span>
-                <span>Formula 1</span>
-                <span>Sports</span>
-                <span>Anime</span>
-                <span>Eating Sweets</span>
-            </div>
-
-        </section>
-
-
-        <!-- GOALS -->
-        <section id="goals" class="card">
-
-            <h2>My Goals in Life</h2>
-
-            <ol class="goal-list">
-                <li>Graduate from college.</li>
-                <li>Have a stable and high-paying job.</li>
-                <li>Learn more about technology.</li>
-                <li>Travel to different places.</li>
-            </ol>
-
-        </section>
-
-
-   
-        <section class="card">
-
-            <h2>My Expectations</h2>
-
-            <p>
-                I expect to learn how to create websites
-                and understand how technology helps people
-                in their daily lives.
-            </p>
-
-            <p>
-                My dream is to have enough money to buy
-                things I want and travel anywhere.
-            </p>
-
-        </section>
-
-
-       
-        <section class="card interactive-info">
-
-            <h2>Interactive Info</h2>
-
-            <p id="demo">
-                Welcome to Kian's Personal Website!
-            </p>
-
-            <button type="button" onclick="myFunction()">
-                Click Me
-            </button>
-
-            <div class="favorites">
-
-                <div>
-                    <span>Favorite Sport</span>
-                    <p>Basketball</p>
-                </div>
-
-                <div>
-                    <span>Favorite Motorsport</span>
-                    <p>Formula 1</p>
-                </div>
-
-                <div>
-                    <span>Favorite Hobby</span>
-                    <p>Online Gaming</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-  
-        <section id="gallery" class="card">
-
-            <h2>My Picture Gallery</h2>
-
-            <p class="gallery-description">
-                A collection of my pictures and memories.
-                Click a picture to see more details.
-            </p>
-
-            <div class="gallery">
-
-                <div
-                    class="gallery-item"
-                    v-for="(picture, index) in gallery"
-                    :key="index"
-                    @click="openImage(picture)"
-                >
-
-                    <img
-                        :src="picture.image"
-                        :alt="picture.title"
-                    >
-
-                    <div class="gallery-label">
-                        <h3>{{ picture.title }}</h3>
-                        <p>{{ picture.category }}</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-      
-        <div
-            v-if="selectedImage"
-            class="image-modal"
-            @click.self="closeImage"
-        >
-
-            <div class="image-details">
-
-                <button
-                    class="close-button"
-                    type="button"
-                    @click="closeImage"
-                >
-                    X
-                </button>
-
-                <img
-                    :src="selectedImage.image"
-                    :alt="selectedImage.title"
-                >
-
-                <div class="image-info">
-
-                    <h2>{{ selectedImage.title }}</h2>
-
-                    <p class="image-category">
-                        {{ selectedImage.category }}
-                    </p>
-
-                    <p>
-                        {{ selectedImage.description }}
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </main>
-
-
- 
-    <footer>
-        <p>Created by Kian Michael L. Tumasis | 2026</p>
-    </footer>
-
+<div id="app" class="container">
+  <h1>Personal Profile Web page</h1>
+
+  <div class="topic">
+    <h2>About Me</h2>
+  </div>
+  <div class="description">
+    <p>
+      Hi! My name is Kian Michael L. Tumasis, but you can call me Kian. I'm currently taking up
+      Bachelor of Science in Information Technology at Asia Pacific College. I enjoy learning about
+      technology, discovering new things, and spending my free time playing online games and watching
+      Formula 1.
+    </p>
+  </div>
+
+  <div class="topic">
+    <h2>Education</h2>
+  </div>
+  <div class="description">
+    <ul>
+      <li>Pasay City South High School</li>
+      <li>Bachelor of Science in Information Technology (BSIT) — Asia Pacific College</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>Background &amp; Favorites</h2>
+  </div>
+  <div class="description">
+    <ul>
+      <li>Full Name: Kian Michael L. Tumasis</li>
+      <li>Nickname: Kian</li>
+      <li>Favorite Sport: Basketball</li>
+      <li>Favorite Motorsport: Formula 1</li>
+      <li>Favorite Hobby: Online Gaming</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>Hobbies &amp; Interests</h2>
+  </div>
+  <div class="description">
+    <ul>
+      <li>Online Games</li>
+      <li>Formula 1</li>
+      <li>Sports</li>
+      <li>Anime</li>
+      <li>Eating Sweets</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>Goals in Life</h2>
+  </div>
+  <div class="description">
+    <ul>
+      <li>Graduate from college</li>
+      <li>Have a stable and high-paying job</li>
+      <li>Learn more about technology</li>
+      <li>Travel to different places</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>Expectations &amp; Dreams</h2>
+  </div>
+  <div class="description">
+    <ul>
+      <li>Learn how to create websites and understand how technology helps people in their daily lives</li>
+      <li>Have enough money to buy things I want and travel anywhere</li>
+    </ul>
+  </div>
+
+  <div class="topic">
+    <h2>Interactive Info</h2>
+  </div>
+  <div class="description">
+    <p id="demo">Welcome to Kian's Personal Website!</p>
+    <button type="button" onclick="myFunction()">Click Me</button>
+  </div>
+
+  <div class="topic">
+    <h2>Picture Gallery</h2>
+  </div>
+  <div class="description">
+    <div class="gallery">
+      <img
+        v-for="(picture, index) in gallery"
+        :key="index"
+        :src="picture.image"
+        :alt="picture.title"
+        @click="openImage(picture)"
+      >
+    </div>
+  </div>
+
+  <div v-if="selectedImage" class="image-modal" @click.self="closeImage">
+    <div class="image-details">
+      <button class="close-button" type="button" @click="closeImage">X</button>
+      <img :src="selectedImage.image" :alt="selectedImage.title">
+      <div class="image-info">
+        <h3>{{ selectedImage.title }}</h3>
+        <p>{{ selectedImage.category }}</p>
+        <p>{{ selectedImage.description }}</p>
+      </div>
+    </div>
+  </div>
 </div>
-
-
-
-<script src="js/myScript.js"></script>
-<script src="js/objects.js"></script>
-<script src="js/classes.js"></script>
-<script src="js/script.js"></script>
-
-
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 <script src="js/vue.js"></script>
-
-
-
 <script>
-
-    function myFunction() {
-
-        document.getElementById("demo").innerHTML =
-            "Thanks for visiting Kian's Personal Website!";
-
-    }
-
+  function myFunction() {
+    document.getElementById("demo").innerHTML =
+      "Thanks for visiting Kian's Personal Website!";
+  }
 </script>
 
 </body>
