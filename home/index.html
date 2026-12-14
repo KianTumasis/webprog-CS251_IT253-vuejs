@@ -1,15 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Personal Profile Web page</title>
-   <link rel="stylesheet" href="css/style.css?version=0.1">
+
+  <link rel="stylesheet" href="css/style.css?version=0.1">
   <link rel="stylesheet" href="css/food.css">
 </head>
 <body>
 
 <div id="app" class="container">
+
   <h1>Personal Profile Web page</h1>
 
   <div class="topic">
@@ -17,9 +20,10 @@
   </div>
   <div class="description">
     <p>
-      Hi! My name is Kian Michael L. Tumasis, but you can call me Kian. I'm currently taking up
-      Bachelor of Science in Information Technology at Asia Pacific College. I enjoy learning about
-      technology, discovering new things, and spending my free time playing online games and watching
+      Hi! My name is Kian Michael L. Tumasis, but you can call me Kian.
+      I'm currently taking up Bachelor of Science in Information Technology
+      at Asia Pacific College. I enjoy learning about technology, discovering
+      new things, and spending my free time playing online games and watching
       Formula 1.
     </p>
   </div>
@@ -109,6 +113,7 @@
     <div class="image-details">
       <button class="close-button" type="button" @click="closeImage">X</button>
       <img :src="selectedImage.image" :alt="selectedImage.title">
+
       <div class="image-info">
         <h3>{{ selectedImage.title }}</h3>
         <p>{{ selectedImage.category }}</p>
@@ -116,15 +121,30 @@
       </div>
     </div>
   </div>
+
+  <div class="topic">
+    <h2>My Favorite Foods</h2>
+  </div>
+
+  <div class="description">
+    <div class="food-gallery">
+      <div v-for="food in manyFoods" :key="food.name">
+        <img :src="food.url" :alt="food.name">
+        <p>{{ food.name }}</p>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 <script src="js/vue.js"></script>
+
 <script>
-  function myFunction() {
-    document.getElementById("demo").innerHTML =
-      "Thanks for visiting Kian's Personal Website!";
-  }
+function myFunction() {
+  document.getElementById("demo").innerHTML =
+    "Thanks for visiting Kian's Personal Website!";
+}
 </script>
 
 </body>
